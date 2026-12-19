@@ -1,0 +1,8 @@
+{
+  "name": "godot-2d",
+  "version": "1.0.0",
+  "description": "Godot 4 2D skills: 2D physics, CharacterBody2D, tilemaps, 2D animation and navigation, plus 2D genre guides (platformer, metroidvania, action RPG, card game)",
+  "author": {
+    "name": "Snack Pack Games"
+  }
+}

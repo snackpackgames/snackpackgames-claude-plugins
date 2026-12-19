@@ -1,17 +1,23 @@
 #!/usr/bin/env bash
 # Pulls a single named skill from thedivergentai/gd-agentic-skills.
-# Usage: bash scripts/add-skill.sh <skill-name>
-# After running, add the skill name to SOURCED_SKILLS in scripts/update-skills.sh.
+# Usage: bash scripts/add-skill.sh <plugin> <skill-name>
+#   <plugin> is godot-core, godot-2d or nakama-hiro (a directory under plugins/).
+# After running, add <plugin>/<skill-name> to SOURCED_SKILLS in scripts/update-skills.sh.
 
 set -euo pipefail
 
 REPO="thedivergentai/gd-agentic-skills"
-SKILLS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/skills"
+PLUGINS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/plugins"
 
-skill="${1:-}"
-if [ -z "$skill" ]; then
-  echo "Usage: $0 <skill-name>"
-  echo "Example: $0 godot-shaders-advanced"
+plugin="${1:-}"
+skill="${2:-}"
+if [ -z "$plugin" ] || [ -z "$skill" ]; then
+  echo "Usage: $0 <plugin> <skill-name>"
+  echo "Example: $0 godot-core godot-shaders-advanced"
+  exit 1
+fi
+if [ ! -f "$PLUGINS_DIR/$plugin/.claude-plugin/plugin.json" ]; then
+  echo "Error: no plugin '$plugin' under plugins/ (see plugins/)"
   exit 1
 fi
 
@@ -22,7 +28,7 @@ gh api "repos/$REPO/contents/skills/$skill" --silent 2>/dev/null || {
 }
 
 echo "Fetching $skill from $REPO..."
-dest="$SKILLS_DIR/$skill"
+dest="$PLUGINS_DIR/$plugin/skills/$skill"
 mkdir -p "$dest"
 
 gh api "repos/$REPO/contents/skills/$skill/SKILL.md" --jq '.content' \
@@ -43,4 +49,4 @@ else
 fi
 
 echo ""
-echo "Next: add '$skill' to SOURCED_SKILLS in scripts/update-skills.sh"
+echo "Next: add '$plugin/$skill' to SOURCED_SKILLS in scripts/update-skills.sh"

@@ -1,0 +1,8 @@
+{
+  "name": "nakama-hiro",
+  "version": "1.0.0",
+  "description": "Nakama server modules, authoritative multiplayer, and the Hiro meta-game framework",
+  "author": {
+    "name": "Snack Pack Games"
+  }
+}

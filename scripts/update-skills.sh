@@ -1,55 +1,56 @@
 #!/usr/bin/env bash
 # Fetches the latest SKILL.md, scripts/, and references/ for every sourced skill from
 # thedivergentai/gd-agentic-skills. Requires `gh` CLI authenticated.
+# Each entry is <plugin>/<skill>: the skill lives at plugins/<plugin>/skills/<skill>.
 # Usage: bash scripts/update-skills.sh
 # After running, review with: git diff
 
 set -euo pipefail
 
 REPO="thedivergentai/gd-agentic-skills"
-SKILLS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/skills"
+PLUGINS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/plugins"
 
 SOURCED_SKILLS=(
-  godot-2d-animation
-  godot-2d-physics
-  godot-ability-system
-  godot-adapt-single-to-multiplayer
-  godot-animation-player
-  godot-animation-tree-mastery
-  godot-audio-systems
-  godot-autoload-architecture
-  godot-camera-systems
-  godot-characterbody-2d
-  godot-combat-system
-  godot-composition
-  godot-export-builds
-  godot-gdscript-mastery
-  godot-genre-action-rpg
-  godot-genre-card-game
-  godot-genre-metroidvania
-  godot-genre-platformer
-  godot-input-handling
-  godot-inventory-system
-  godot-mcp-scene-builder
-  godot-mcp-setup
-  godot-multiplayer-networking
-  godot-navigation-pathfinding
-  godot-particles
-  godot-performance-optimization
-  godot-platform-desktop
-  godot-procedural-generation
-  godot-raycasting-queries
-  godot-resource-data-patterns
-  godot-rpg-stats
-  godot-save-load-systems
-  godot-shaders-basics
-  godot-signal-architecture
-  godot-state-machine-advanced
-  godot-testing-patterns
-  godot-tilemap-mastery
-  godot-tweening
-  godot-ui-containers
-  godot-ui-theming
+  godot-2d/godot-2d-animation
+  godot-2d/godot-2d-physics
+  godot-2d/godot-characterbody-2d
+  godot-2d/godot-genre-action-rpg
+  godot-2d/godot-genre-card-game
+  godot-2d/godot-genre-metroidvania
+  godot-2d/godot-genre-platformer
+  godot-2d/godot-navigation-pathfinding
+  godot-2d/godot-tilemap-mastery
+  godot-core/godot-ability-system
+  godot-core/godot-adapt-single-to-multiplayer
+  godot-core/godot-animation-player
+  godot-core/godot-animation-tree-mastery
+  godot-core/godot-audio-systems
+  godot-core/godot-autoload-architecture
+  godot-core/godot-camera-systems
+  godot-core/godot-combat-system
+  godot-core/godot-composition
+  godot-core/godot-export-builds
+  godot-core/godot-gdscript-mastery
+  godot-core/godot-input-handling
+  godot-core/godot-inventory-system
+  godot-core/godot-mcp-scene-builder
+  godot-core/godot-mcp-setup
+  godot-core/godot-multiplayer-networking
+  godot-core/godot-particles
+  godot-core/godot-performance-optimization
+  godot-core/godot-platform-desktop
+  godot-core/godot-procedural-generation
+  godot-core/godot-raycasting-queries
+  godot-core/godot-resource-data-patterns
+  godot-core/godot-rpg-stats
+  godot-core/godot-save-load-systems
+  godot-core/godot-shaders-basics
+  godot-core/godot-signal-architecture
+  godot-core/godot-state-machine-advanced
+  godot-core/godot-testing-patterns
+  godot-core/godot-tweening
+  godot-core/godot-ui-containers
+  godot-core/godot-ui-theming
 )
 
 # Fetches one flat subdirectory (scripts/, references/) if it exists upstream.
@@ -57,7 +58,7 @@ SOURCED_SKILLS=(
 fetch_subdir() {
   local skill="$1"
   local subdir="$2"
-  local dest="$SKILLS_DIR/$skill/$subdir"
+  local dest="$3/$subdir"
 
   local entries
   entries=$(gh api "repos/$REPO/contents/skills/$skill/$subdir" \
@@ -75,8 +76,9 @@ fetch_subdir() {
 }
 
 fetch_skill() {
-  local skill="$1"
-  local dest="$SKILLS_DIR/$skill"
+  local plugin="${1%%/*}"
+  local skill="${1#*/}"
+  local dest="$PLUGINS_DIR/$plugin/skills/$skill"
   echo "  updating $skill..."
   mkdir -p "$dest"
 
@@ -92,8 +94,8 @@ fetch_skill() {
   fi
   mv "$staged" "$dest/SKILL.md"
 
-  fetch_subdir "$skill" scripts
-  fetch_subdir "$skill" references
+  fetch_subdir "$skill" scripts "$dest"
+  fetch_subdir "$skill" references "$dest"
 }
 
 echo "Fetching ${#SOURCED_SKILLS[@]} skills from $REPO..."

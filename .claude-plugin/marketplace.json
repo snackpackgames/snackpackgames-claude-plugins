@@ -13,7 +13,22 @@
         "source": "url",
         "url": "https://github.com/snackpackgames/snackpackgames-claude-plugins.git"
       },
-      "description": "Godot 4 skills (gameplay, physics, UI, multiplayer), Nakama backend, and Hiro framework"
+      "description": "All Snack Pack Games skills in one plugin (godot-core + godot-2d + nakama-hiro). Kept for existing installs; new projects can install the domain plugins instead"
+    },
+    {
+      "name": "godot-core",
+      "source": "./plugins/godot-core",
+      "description": "Godot 4 engine skills for any project: GDScript, signals, resources, UI, animation, audio, testing, exports, multiplayer networking"
+    },
+    {
+      "name": "godot-2d",
+      "source": "./plugins/godot-2d",
+      "description": "Godot 4 2D skills: 2D physics, CharacterBody2D, tilemaps, 2D animation and navigation, plus 2D genre guides (platformer, metroidvania, action RPG, card game)"
+    },
+    {
+      "name": "nakama-hiro",
+      "source": "./plugins/nakama-hiro",
+      "description": "Nakama server modules, authoritative multiplayer, and the Hiro meta-game framework"
     }
   ]
 }

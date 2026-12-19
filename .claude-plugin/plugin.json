@@ -1,8 +1,13 @@
 {
   "name": "snackpackgames-claude-plugins",
-  "version": "1.0.0",
-  "description": "Godot 4 skills (gameplay, physics, UI, multiplayer), Nakama backend, and Hiro framework",
+  "version": "1.1.0",
+  "description": "All Snack Pack Games skills in one plugin (godot-core + godot-2d + nakama-hiro). Kept for existing installs; new projects can install the domain plugins instead",
   "author": {
     "name": "Snack Pack Games"
-  }
+  },
+  "skills": [
+    "./plugins/godot-core/skills/",
+    "./plugins/godot-2d/skills/",
+    "./plugins/nakama-hiro/skills/"
+  ]
 }

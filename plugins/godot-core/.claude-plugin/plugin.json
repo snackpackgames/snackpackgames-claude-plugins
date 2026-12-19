@@ -1,0 +1,8 @@
+{
+  "name": "godot-core",
+  "version": "1.0.0",
+  "description": "Godot 4 engine skills for any project: GDScript, signals, resources, UI, animation, audio, testing, exports, multiplayer networking",
+  "author": {
+    "name": "Snack Pack Games"
+  }
+}
